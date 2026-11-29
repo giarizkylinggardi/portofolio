@@ -20,7 +20,14 @@ export default function WorkPage() {
         {projectsData.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
+        <a className="editorial-link mx-auto md:col-span-2 inline-flex items-center gap-1" href="https://github.com/giarizkylinggardi" target="_blank" rel="noreferrer">
+          More on GitHub
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-up-right md:col-span-2" aria-hidden="true">
+            <path d="M8 7h10v10"></path>
+            <path d="M8 17 17 7"></path>
+          </svg>
+        </a>
       </div>
-    </main>
+    </main>    
   );
 }

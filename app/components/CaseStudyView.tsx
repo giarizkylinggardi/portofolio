@@ -22,6 +22,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           <span className="rounded-full bg-(--accent-soft) px-3 py-1 font-medium text-(--accent)">
             {project.category}
           </span>
+          <span className= "font-mono-tech">{project.month}</span>
           <span className="font-mono-tech">{project.year}</span>
           <span>•</span>
           <span>{project.role}</span>

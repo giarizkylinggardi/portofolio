@@ -39,7 +39,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <span className="font-medium text-(--accent)">
               {project.category}
             </span>
-            <span className="font-mono-tech">{project.year}</span>
+            <span className="font-mono-tech space-x-3">{project.month}{project.year}</span>
           </div>
 
           <h3 className="mt-2.5 text-xl font-bold tracking-tight text-(--text-main) transition group-hover:text-(--accent)">

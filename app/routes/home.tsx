@@ -21,7 +21,7 @@ export default function Home() {
             <em>Developer.</em>
           </h1>
           <p className="home-landing__description">
-            I build web applications that transform real-world needs into useful digital experiences.
+            I design and build web applications, transforming real-world user needs into meaningful digital experiences.
           </p>
           <p className="home-landing__note">
             Systems. <span>Develop.</span> Deploy.

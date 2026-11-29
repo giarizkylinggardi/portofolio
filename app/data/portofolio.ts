@@ -14,6 +14,7 @@ export interface ProjectItem {
   techStack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  certiUrl?: string;
   coverImage: string;
   demoVideo?: string;
   featured?: boolean;
@@ -28,7 +29,7 @@ export interface ProjectItem {
 
 export const profileData = {
   name: "Gia Rizky Linggardi",
-  role: "Full-Stack Web Developer",
+  role: " Programmer & Full-Stack Web Developer",
   headline: "Saya membangun aplikasi web untuk kebutuhan nyata.",
   subheadline:
     "Full-Stack Web Developer di Garut, Jawa Barat. Saya merancang sistem informasi, dashboard, dan katalog digital menggunakan Laravel, PHP, MySQL, serta React.",
@@ -37,6 +38,7 @@ export const profileData = {
   profileImage: "/project/fotoprofil.jpg",
   contactImage: "/project/foto-contact.jpg",
   cvUrl: "/CV/Gia-Rizky-Linggardi-Resume.pdf",
+  certiUrl:"https://bit.ly/sertifikatgiarizkylinggardi",
   navLinks: [
     { label: "Home", to: "/" },
     { label: "About", to: "/about" },
