@@ -1,3 +1,8 @@
+export interface ProjectMedia {
+  src: string;
+  caption: string;
+  type?: "image" | "video";
+}
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -10,6 +15,8 @@ export interface ProjectItem {
   repoUrl?: string;
   liveUrl?: string;
   coverImage: string;
+  demoVideo?: string;
+  featured?: boolean;
   caseStudy: {
     overview: string;
     challenge: string[];
@@ -26,6 +33,15 @@ export const profileData = {
     "Eager to Learn, Quick to Adapt, and Ready to Contribute",
   email: "giarizkylinggardi@gmail.com",
   location: "Garut, West Java, Indonesia",
+  profileImage: "/public/project/fotoprofil.jpg",
+  contactImage: "/public/project/foto-contact.jpg",
+  cvUrl: "/public/CV/Gia-Rizky-Linggardi-Resume.pdf",
+  navlinks: [
+    { label: "Home", to: "/" },
+    { label: "About", to: "/about" },
+    { label: "Projects", to: "/projects" },
+    { label: "Contact", to: "/contact" },
+  ],
   socials: [
     { label: "GitHub", href: "https://github.com/giarizkylinggardi" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/gia-rizky-linggardi" },
@@ -39,12 +55,14 @@ export const projectsData: ProjectItem[] = [
     category: "Web Application",
     month: "August",
     year: "2026",
+    featured: true,
     summary:
       "Design and develop an information system for the Cepi Anugerah Motor used motorcycle showroom in Sumedang Regency to digitize inventory tracking, manage product specifications and catalog display status, dynamically adjust the weighting of criteria, and provide a general catalog and ranking-based recommendation features with various criteria for prospective buyers.",
     role: "Full-Stack Developer",
     techStack: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
     repoUrl: "https://github.com/giarizkylinggardi/showroom_motor.git",
-    coverImage: "/project/",
+    coverImage: "/public/project/katalog-publik.png",
+    demoVideo: "/public/project/motorcycle-showroom.mp4",
     caseStudy: {
       overview:
         "Designed and Developed a web-based information system to digitize motorcycle showroom operations and help prospective buyers find suitable used motorcycles",
@@ -67,8 +85,9 @@ export const projectsData: ProjectItem[] = [
       ],
       gallery: [
         {
-          src: "/projects/placeholder-project.jpg",
-          caption: "//",
+          src: "/public/project/motorcycle-showroom.mp4",
+          caption: "Preview alur utama aplikasi web showroom motor",
+          type : "video",
         },
       ],
     },
