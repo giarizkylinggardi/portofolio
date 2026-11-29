@@ -1,19 +1,24 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { profileData } from "../data/portofolio";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  if (pathname === "/") {
+    return null;
+  }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-(--border-subtle) bg-(--bg-page)/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link
           to="/"
           onClick={() => setOpen(false)}
-          className="font-mono-tech text-sm font-semibold tracking-tight text-[var(--text-main)] hover:text-[var(--accent)] transition"
+          className="font-mono-tech text-sm font-semibold tracking-tight text-(--text-main) hover:text-(--accent) transition"
         >
-          {profileData.brandLabel}
+          {profileData.name}
         </Link>
 
         {/* Desktop Nav */}
@@ -26,8 +31,8 @@ export function Navbar() {
               className={({ isActive }) =>
                 `text-sm font-medium transition ${
                   isActive
-                    ? "text-[var(--accent)]"
-                    : "text-[var(--text-subtle)] hover:text-[var(--text-main)]"
+                    ? "text-(--accent)"
+                    : "text-(--text-subtle) hover:text-(--text-main)"
                 }`
               }
             >
@@ -42,7 +47,7 @@ export function Navbar() {
           onClick={() => setOpen((prev) => !prev)}
           aria-label="Toggle Menu"
           aria-expanded={open}
-          className="inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-(--border-subtle) bg-(--bg-surface) px-3 py-1.5 text-xs font-medium text-(--text-main) md:hidden"
         >
           {open ? "Tutup" : "Menu"}
         </button>
@@ -50,7 +55,7 @@ export function Navbar() {
 
       {/* Mobile Dropdown */}
       {open && (
-        <nav className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-4 md:hidden">
+        <nav className="border-t border-(--border-subtle) bg-(--bg-surface) px-6 py-4 md:hidden">
           <ul className="flex flex-col gap-3">
             {(profileData.navLinks ?? []).map((item) => (
               <li key={item.to}>
@@ -61,8 +66,8 @@ export function Navbar() {
                   className={({ isActive }) =>
                     `block py-1 text-sm font-medium ${
                       isActive
-                        ? "text-[var(--accent)]"
-                        : "text-[var(--text-subtle)] hover:text-[var(--text-main)]"
+                        ? "text-(--accent)"
+                        : "text-(--text-subtle) hover:text-(--text-main)"
                     }`
                   }
                 >

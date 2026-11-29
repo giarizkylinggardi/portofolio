@@ -33,7 +33,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] antialiased selection:bg-[var(--accent)] selection:text-white">
+      <body className="min-h-screen flex flex-col bg-(--bg-page) text-(--text-main) antialiased selection:bg-(--accent) selection:text-white">
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
@@ -65,7 +65,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <main className="mx-auto max-w-2xl px-6 py-24 text-center">
       <h1 className="text-3xl font-bold tracking-tight">{message}</h1>
-      <p className="mt-3 text-[var(--text-subtle)]">{details}</p>
+      <p className="mt-3 text-(--text-subtle)">{details}</p>
     </main>
   );
 }

@@ -12,14 +12,14 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
     <article className="mx-auto max-w-4xl px-6 py-14 md:py-20">
       <Link
         to="/work"
-        className="font-mono-tech inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-subtle)] transition hover:text-[var(--text-main)]"
+        className="font-mono-tech inline-flex items-center gap-1.5 text-xs font-medium text-(--text-subtle) transition hover:text-(--text-main)"
       >
-        ← Kembali ke Proyek
+        Back to All Projects
       </Link>
 
       <header className="mt-6">
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-subtle)]">
-          <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 font-medium text-[var(--accent)]">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-(--text-subtle)">
+          <span className="rounded-full bg-(--accent-soft) px-3 py-1 font-medium text-(--accent)">
             {project.category}
           </span>
           <span className="font-mono-tech">{project.year}</span>
@@ -27,11 +27,11 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           <span>{project.role}</span>
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-(--text-main) sm:text-4xl">
           {project.title}
         </h1>
 
-        <p className="mt-4 text-base leading-relaxed text-[var(--text-subtle)] sm:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-(--text-subtle) sm:text-lg">
           {project.summary}
         </p>
 
@@ -39,7 +39,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="font-mono-tech rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-main)]"
+              className="font-mono-tech rounded-md border border-(--border-subtle) bg-(--bg-surface) px-3 py-1 text-xs text-(--text-main)"
             >
               {tech}
             </span>
@@ -53,9 +53,9 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-main)] transition hover:border-[var(--accent)]"
+                className="rounded-xl border border-(--border-subtle) bg-(--bg-surface) px-4 py-2.5 text-sm font-semibold text-(--text-main) transition hover:border-(--accent)"
               >
-                Repository GitHub ↗
+                GitHub Repository
               </a>
             )}
             {project.liveUrl && (
@@ -63,16 +63,16 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                className="rounded-xl bg-(--accent) px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
               >
-                Live Demo ↗
+                Live Demo
               </a>
             )}
           </div>
         )}
       </header>
 
-      <div className="my-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div className="my-10 overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-surface)">
         {isCoverVideo ? (
           <video
             src={project.coverImage}
@@ -89,33 +89,37 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         )}
       </div>
 
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-        <h2 className="text-lg font-bold text-[var(--text-main)]">Ringkasan</h2>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-subtle)]">
+      <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
+        <h2 className="text-lg font-bold text-(--text-main)">Ringkasan</h2>
+        <p className="mt-2 text-sm leading-relaxed text-(--text-subtle)">
           {project.caseStudy.overview}
         </p>
       </section>
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-          <h2 className="text-lg font-bold text-[var(--text-main)]">Tantangan</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-subtle)]">
-            {project.caseStudy.challenge}
-          </p>
+        <div className="rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
+          <h2 className="text-lg font-bold text-(--text-main)">Tantangan</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-(--text-subtle)">
+            {project.caseStudy.challenge.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-          <h2 className="text-lg font-bold text-[var(--text-main)]">Solusi</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-subtle)]">
-            {project.caseStudy.solution}
-          </p>
+        <div className="rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
+          <h2 className="text-lg font-bold text-(--text-main)">Solusi</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-(--text-subtle)">
+            {project.caseStudy.solution.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {project.caseStudy.highlights.length > 0 && (
-        <section className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-          <h2 className="text-lg font-bold text-[var(--text-main)]">Fitur & Poin Utama</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[var(--text-subtle)]">
+        <section className="mt-8 rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
+          <h2 className="text-lg font-bold text-(--text-main)">Fitur & Poin Utama</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-(--text-subtle)">
             {project.caseStudy.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -125,8 +129,8 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
       {project.caseStudy.gallery.length > 0 && (
         <section className="mt-10 space-y-6">
-          <h2 className="text-xl font-bold text-[var(--text-main)]">
-            Dokumentasi & Preview
+          <h2 className="text-xl font-bold text-(--text-main)">
+            Documentation & Preview
           </h2>
           {project.caseStudy.gallery.map((media) => {
             const isVideo =
@@ -135,7 +139,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
             return (
               <figure
                 key={media.src}
-                className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+                className="overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-surface)"
               >
                 {isVideo ? (
                   <video
@@ -151,7 +155,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                     className="w-full object-cover"
                   />
                 )}
-                <figcaption className="border-t border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-subtle)]">
+                <figcaption className="border-t border-(--border-subtle) px-4 py-3 text-xs text-(--text-subtle)">
                   {media.caption}
                 </figcaption>
               </figure>
