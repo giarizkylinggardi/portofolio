@@ -1,13 +1,20 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { Hero } from "../components/Hero";
+import { FeaturedProjects } from "../components/FeaturedProjects";
+import { profileData } from "../data/portofolio";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: `${profileData.name} — Portfolio` },
+    { name: "description", content: profileData.subheadline },
   ];
 }
 
 export default function Home() {
-  return <Welcome />;
+  return (
+    <main>
+      <Hero />
+      <FeaturedProjects />
+    </main>
+  );
 }

@@ -1,0 +1,164 @@
+import { Link } from "react-router";
+import type { ProjectItem } from "../data/portofolio";
+
+interface CaseStudyViewProps {
+  project: ProjectItem;
+}
+
+export function CaseStudyView({ project }: CaseStudyViewProps) {
+  const isCoverVideo = project.coverImage.endsWith(".mp4");
+
+  return (
+    <article className="mx-auto max-w-4xl px-6 py-14 md:py-20">
+      <Link
+        to="/work"
+        className="font-mono-tech inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-subtle)] transition hover:text-[var(--text-main)]"
+      >
+        ← Kembali ke Proyek
+      </Link>
+
+      <header className="mt-6">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-subtle)]">
+          <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 font-medium text-[var(--accent)]">
+            {project.category}
+          </span>
+          <span className="font-mono-tech">{project.year}</span>
+          <span>•</span>
+          <span>{project.role}</span>
+        </div>
+
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-main)] sm:text-4xl">
+          {project.title}
+        </h1>
+
+        <p className="mt-4 text-base leading-relaxed text-[var(--text-subtle)] sm:text-lg">
+          {project.summary}
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.techStack.map((tech) => (
+            <span
+              key={tech}
+              className="font-mono-tech rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-main)]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {(project.repoUrl || project.liveUrl) && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-main)] transition hover:border-[var(--accent)]"
+              >
+                Repository GitHub ↗
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              >
+                Live Demo ↗
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+
+      <div className="my-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        {isCoverVideo ? (
+          <video
+            src={project.coverImage}
+            controls
+            playsInline
+            className="w-full"
+          />
+        ) : (
+          <img
+            src={project.coverImage}
+            alt={project.title}
+            className="w-full object-cover"
+          />
+        )}
+      </div>
+
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <h2 className="text-lg font-bold text-[var(--text-main)]">Ringkasan</h2>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-subtle)]">
+          {project.caseStudy.overview}
+        </p>
+      </section>
+
+      <section className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <h2 className="text-lg font-bold text-[var(--text-main)]">Tantangan</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-subtle)]">
+            {project.caseStudy.challenge}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <h2 className="text-lg font-bold text-[var(--text-main)]">Solusi</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-subtle)]">
+            {project.caseStudy.solution}
+          </p>
+        </div>
+      </section>
+
+      {project.caseStudy.highlights.length > 0 && (
+        <section className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <h2 className="text-lg font-bold text-[var(--text-main)]">Fitur & Poin Utama</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[var(--text-subtle)]">
+            {project.caseStudy.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {project.caseStudy.gallery.length > 0 && (
+        <section className="mt-10 space-y-6">
+          <h2 className="text-xl font-bold text-[var(--text-main)]">
+            Dokumentasi & Preview
+          </h2>
+          {project.caseStudy.gallery.map((media) => {
+            const isVideo =
+              media.type === "video" || media.src.endsWith(".mp4");
+
+            return (
+              <figure
+                key={media.src}
+                className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+              >
+                {isVideo ? (
+                  <video
+                    src={media.src}
+                    controls
+                    playsInline
+                    className="w-full bg-black"
+                  />
+                ) : (
+                  <img
+                    src={media.src}
+                    alt={media.caption}
+                    className="w-full object-cover"
+                  />
+                )}
+                <figcaption className="border-t border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-subtle)]">
+                  {media.caption}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </section>
+      )}
+    </article>
+  );
+}
