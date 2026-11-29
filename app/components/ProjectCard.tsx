@@ -53,7 +53,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
           <div className="flex flex-wrap gap-1.5">
-            {project.techStack.map((tech) => (
+            {(project.techStack ?? []).map((tech) => (
               <span
                 key={tech}
                 className="font-mono-tech rounded-md bg-[var(--bg-muted)] px-2.5 py-1 text-xs text-[var(--text-main)]"

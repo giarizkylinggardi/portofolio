@@ -4,7 +4,11 @@ import { ProjectCard } from "./ProjectCard";
 
 export function FeaturedProjects() {
   const featured = projectsData.filter((item) => item.featured);
-  const itemsToShow = featured.length > 0 ? featured : projectsData;
+  const itemsToShow = Array.isArray(projectsData)
+  ? projectsData.filter((item) => item.featured).length > 0
+    ? projectsData.filter((item) => item.featured)
+    : projectsData
+  : [];
 
   return (
     <section className="mx-auto max-w-5xl px-6 py-14 md:py-20">

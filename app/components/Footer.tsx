@@ -17,7 +17,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-5 text-sm">
-          {profileData.navLinks.map((item) => (
+          {(profileData.navLinks ?? []).map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -26,7 +26,7 @@ export function Footer() {
               {item.label}
             </Link>
           ))}
-          {profileData.socials.map((social) => (
+          {(profileData.socials ?? []).map((social) => (
             <a
               key={social.href}
               href={social.href}

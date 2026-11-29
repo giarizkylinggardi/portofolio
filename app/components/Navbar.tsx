@@ -18,7 +18,7 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-7 md:flex">
-          {profileData.navLinks.map((item) => (
+          {(profileData.navLinks ?? []).map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -52,7 +52,7 @@ export function Navbar() {
       {open && (
         <nav className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-4 md:hidden">
           <ul className="flex flex-col gap-3">
-            {profileData.navLinks.map((item) => (
+            {(profileData.navLinks ?? []).map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
