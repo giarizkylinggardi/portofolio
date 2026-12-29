@@ -29,20 +29,20 @@ export interface ProjectItem {
 
 export const profileData = {
   name: "Gia Rizky Linggardi",
-  role: " Programmer & Full-Stack Web Developer",
-  headline: "Saya membangun aplikasi web untuk kebutuhan nyata.",
+  role: "Software Developer",
+  headline: "Software Developer building web & mobile applications.",
   subheadline:
-    "Full-Stack Web Developer di Garut, Jawa Barat. Saya merancang sistem informasi, dashboard, dan katalog digital menggunakan Laravel, PHP, MySQL, serta React.",
+    "I design and develop web and mobile applications, turning real-world requirements into practical digital solutions through thoughtful planning, development, and testing.",
   email: "giarizkylinggardi@gmail.com",
   location: "Garut, West Java, Indonesia",
   profileImage: "/project/fotoprofil.jpg",
   contactImage: "/project/foto-contact.jpg",
-  cvUrl: "/CV/Gia-Rizky-Linggardi-Resume.pdf",
+  cvUrl: "/CV/Gia-Rizky-Linggardi-Resume1.pdf",
   certiUrl:"https://bit.ly/sertifikatgiarizkylinggardi",
   navLinks: [
     { label: "Home", to: "/" },
     { label: "About", to: "/about" },
-    { label: "Projects", to: "/work" },
+    { label: "Work", to: "/work" },
     { label: "Contact", to: "/contact" },
   ],
   socials: [
@@ -60,15 +60,15 @@ export const projectsData: ProjectItem[] = [
     year: "2026",
     featured: true,
     summary:
-      "Design and develop an information system for the Cepi Anugerah Motor used motorcycle showroom in Sumedang Regency to digitize inventory tracking, manage product specifications and catalog display status, dynamically adjust the weighting of criteria, and provide a general catalog and ranking-based recommendation features with various criteria for prospective buyers.",
+      "A web-based information system developed for Cepi Anugerah Motor to digitize motorcycle inventory management, organize vehicle specifications, and provide prospective buyers with a structured catalog and recommendation features.",
     role: "Full-Stack Developer",
     techStack: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
     repoUrl: "https://github.com/giarizkylinggardi/showroom_motor.git",
-    coverImage: "/project/katalog-publik.png",
+    coverImage: "/project/motorcycle-showroom.mp4",
     demoVideo: "/project/motorcycle-showroom.mp4",
     caseStudy: {
       overview:
-        "Designed and Developed a web-based information system to digitize motorcycle showroom operations and help prospective buyers find suitable used motorcycles",
+        "Developed a web-based information system for Cepi Anugerah Motor, a used motorcycle showroom in Sumedang Regency. The application improves inventory organization, simplifies motorcycle catalog management, and helps prospective buyers evaluate available motorcycles through a ranking-based recommendation system.",
       challenge: [
         "Manual inventory management and vehicle data recording.",
         "Limited accessibility of motorcycle information.",
@@ -81,10 +81,10 @@ export const projectsData: ProjectItem[] = [
         "Implemented dynamic criteria weighting for flexible recommendation priorities.",
       ],
       highlights: [
-        "Dynamic motorcycle recommendation system using SAW.",
-        "Centralized inventory and catalog management.",
-        "Black-Box Testing: All tested functional scenarios passed.",
-        "Usability evaluation: SUS score of 71.16 from 28 respondents",
+        "Applied the Prototyping Model during development.",
+        "Designed system models using UML and interface prototypes in Figma.",
+        "Implemented dynamic criteria weighting and ranking with the Simple Additive Weighting (SAW) algorithm.",
+        "Conducted alpha testing with Black-Box Testing and Equivalence Partitioning, followed by beta testing and deployment.",
       ],
       gallery: [
         {
@@ -96,14 +96,55 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
+    slug: "menu-catalog-website",
+    title: "Menu Catalog Website",
+    category: "Web Application",
+    month: "March",
+    year: "2026",
+    featured: false,
+    summary:
+      "A responsive menu catalog website developed as an independent practice project, featuring menu listings, location information, WhatsApp contact details, and customizable visual themes.",
+    role: "Frontend Developer",
+    techStack: ["React", "JavaScript", "Vite", "Tailwind CSS"],
+    repoUrl: "https://github.com/giarizkylinggardi/DapurNazwa.git",
+    coverImage: "/project/menucatalog.mp4",
+    demoVideo: "/project/menucatalog.mp4",
+    caseStudy: {
+      overview:
+        "Developed a menu catalog website that presents menu information through a structured interface while keeping essential business information and contact options easy to find.",
+      challenge: [
+        "Organizing menu information into an accessible and user-friendly interface.",
+        "Making location and WhatsApp contact details easy to locate.",
+      ],
+      solution: [
+        "Implemented structured menu listings and a clear main page layout.",
+        "Added location information and WhatsApp contact details.",
+        "Implemented theme customization for visual flexibility.",
+        "Built the interface using React, JavaScript, Vite, and Tailwind CSS.",
+      ],
+      highlights: [
+        "Designed and developed the complete responsive interface.",
+        "Implemented reusable React components.",
+        "Integrated location and WhatsApp contact information.",
+      ],
+      gallery: [
+        {
+          src: "/project/menucatalog.mp4",
+          caption: "Menu catalog website preview.",
+          type: "video",
+        },
+      ],
+    },
+  },
+  {
     slug: "sipkl-diskominfo-kabupaten-garut",
-    title: "SIPKL — Web-Based Field Work Practice Information System (Garut Regency Department of Communication and Informatics)",
+    title: "Web-Based Field Work Practice Information System (Garut Regency Department of Communication and Informatics)",
     category: "Web Application",
     month: "September",
     year: "2025",
     featured: true,
     summary:
-      "A web-based internship management application designed to digitize the entire internship process, from registration and document verification to department placement, weekly and final report monitoring, and the downloading of internship completion certificates for students at the Garut Regency Department of Communication and Informatics.",
+      "A web-based internship management system developed during an internship at the Garut Regency Department of Communication and Informatics. It streamlines registration, document verification, internship reporting, and administrative monitoring through role-based access.",
     role: "Full-Stack Developer",
     techStack: ["Laravel 12", "PHP", "MySQL", "Tailwind CSS"],
     repoUrl: "https://github.com/giarizkylinggardi/sipkl.git",
@@ -113,9 +154,9 @@ export const projectsData: ProjectItem[] = [
         overview:
           "Developed during an internship program (September 9 – October 9, 2025) at the Informatics Applications Division of the Garut Regency Department of Communication and Informatics. The system follows the iterative Rational Unified Process (RUP) methodology, covering four phases: Inception, Elaboration, Construction, and Transition. It supports three primary user roles: Students, Institutional Administrators, and Department Administrators.",
       challenge: [
-        "Manual Administrative Processes: Internship applications, physical document submission (such as campus recommendation letters and Bakesbangpol letters), participant recording, and previous report verification are conducted manually and separately.",
-        "Unstructured Monitoring & Archiving: The lack of an integrated system has the potential to slow down verification, cause duplication or data entry errors, and make it difficult to monitor student progress and archive documents.",
-        "Scope & System Limitations: The coverage is focused on the data entry and reporting workflow for student internships, while the issuance of response letters from institutions still follows conventional methods, and testing concludes with internal alpha testing before handing over the source code.",
+        "Internship applications, document submission, and report verification were handled through separate administrative workflows.",
+        "Monitoring student progress and maintaining internship records required a more structured and centralized process.",
+        "Different responsibilities required clearly separated access permissions and workflows for students and administrators.",
       ],
       solution:[
         "End-to-End PKL Digitalization: Providing a digital workflow from student registration/login, queue management, document upload, weekly and final reporting, status notifications, to downloading the Internship Completion Certificate (SK).",
@@ -134,6 +175,41 @@ export const projectsData: ProjectItem[] = [
           type : "image",
         },
       ],
+    },
+  },
+  {
+    slug: "news-mobile-application",
+    title: "News Mobile Application",
+    category: "Mobile Application",
+    month: "June",
+    year: "2025",
+    featured: false,
+    summary:
+      "A Flutter-based application for Android and web platforms that provides news browsing and article management features, including authentication, category filtering, bookmarking, and profile management through REST API integration.",
+    role: "Frontend & Backend Developer",
+    techStack: ["Flutter", "Dart", "REST API"],
+    repoUrl: "https://github.com/giarizkylinggardi/Prakmobile_Crypto.git",
+    coverImage: "/project/news-mobile-app.png",
+    caseStudy: {
+      overview:
+        "Developed a Flutter-based news application for Android and web platforms, combining news browsing with article management features. The application provides category filtering, search, bookmarking, authentication, and account management through REST API integration.",
+      challenge: [
+        "Delivering a consistent experience across Android and web platforms.",
+        "Managing user sessions and article data through API integration.",
+        "Organizing authentication, browsing, bookmarking, and account interactions.",
+      ],
+      solution: [
+        "Designed responsive screens and navigation flows for onboarding, homepage, categories, search, and article details.",
+        "Integrated REST API and authentication services using structured service classes and data models.",
+        "Implemented registration, login, bookmarking, article CRUD, profile editing, and password changes.",
+        "Added reusable shimmer loading widgets and custom image assets.",
+      ],
+      highlights: [
+        "Built reusable Flutter UI components and navigation flows.",
+        "Implemented authentication and article management functionality.",
+        "Structured API service and data model integration.",
+      ],
+      gallery: [],
     },
   },
 ];

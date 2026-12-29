@@ -14,7 +14,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         to="/work"
         className="font-mono-tech inline-flex items-center gap-1.5 text-xs font-medium text-(--text-subtle) transition hover:text-(--text-main)"
       >
-        Back to All Projects
+        Back to Selected Projects
       </Link>
 
       <header className="mt-6">
@@ -91,7 +91,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       </div>
 
       <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
-        <h2 className="text-lg font-bold text-(--text-main)">Ringkasan</h2>
+        <h2 className="text-lg font-bold text-(--text-main)">Overview</h2>
         <p className="mt-2 text-sm leading-relaxed text-(--text-subtle)">
           {project.caseStudy.overview}
         </p>
@@ -99,7 +99,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
-          <h2 className="text-lg font-bold text-(--text-main)">Tantangan</h2>
+          <h2 className="text-lg font-bold text-(--text-main)">Challenge</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-(--text-subtle)">
             {project.caseStudy.challenge.map((item) => (
               <li key={item}>{item}</li>
@@ -108,7 +108,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         </div>
 
         <div className="rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
-          <h2 className="text-lg font-bold text-(--text-main)">Solusi</h2>
+          <h2 className="text-lg font-bold text-(--text-main)">Solution</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-(--text-subtle)">
             {project.caseStudy.solution.map((item) => (
               <li key={item}>{item}</li>
@@ -119,49 +119,12 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
       {project.caseStudy.highlights.length > 0 && (
         <section className="mt-8 rounded-2xl border border-(--border-subtle) bg-(--bg-surface) p-6">
-          <h2 className="text-lg font-bold text-(--text-main)">Fitur & Poin Utama</h2>
+          <h2 className="text-lg font-bold text-(--text-main)">Key Contributions</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-(--text-subtle)">
             {project.caseStudy.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {project.caseStudy.gallery.length > 0 && (
-        <section className="mt-10 space-y-6">
-          <h2 className="text-xl font-bold text-(--text-main)">
-            Documentation & Preview
-          </h2>
-          {project.caseStudy.gallery.map((media) => {
-            const isVideo =
-              media.type === "video" || media.src.endsWith(".mp4");
-
-            return (
-              <figure
-                key={media.src}
-                className="overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-surface)"
-              >
-                {isVideo ? (
-                  <video
-                    src={media.src}
-                    controls
-                    playsInline
-                    className="w-full bg-black"
-                  />
-                ) : (
-                  <img
-                    src={media.src}
-                    alt={media.caption}
-                    className="w-full object-cover"
-                  />
-                )}
-                <figcaption className="border-t border-(--border-subtle) px-4 py-3 text-xs text-(--text-subtle)">
-                  {media.caption}
-                </figcaption>
-              </figure>
-            );
-          })}
         </section>
       )}
     </article>

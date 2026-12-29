@@ -17,7 +17,7 @@ export function FeaturedProjects() {
             Featured Projects
           </h2>
           <p className="mt-2 max-w-xl text-sm text-(--text-subtle) sm:text-base">
-            A selection of web application and interface projects, complete with their case studies.
+            A collection of web and mobile applications developed through academic projects, independent practice, and hands-on experience.
           </p>
         </div>
 

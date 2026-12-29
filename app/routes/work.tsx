@@ -9,10 +9,10 @@ export default function WorkPage() {
           Archive & Work
         </p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-(--text-main) sm:text-4xl">
-          All Projects
+          Selected Projects
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-(--text-subtle) sm:text-base">
-          A complete list of projects that have been built along with their case study details and implementations.
+          A collection of web and mobile applications developed through academic projects, independent practice, and hands-on experience. Each project reflects my approach to understanding requirements, implementing functionality, and solving practical problems through software development.
         </p>
       </header>
 

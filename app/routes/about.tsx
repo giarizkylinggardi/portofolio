@@ -11,6 +11,10 @@ const toolGroups = [
     tools: [ "React", "Tailwind CSS"],
   },
   {
+    title: "Mobile Development",
+    tools: ["Flutter", "Dart"],
+  },
+  {
     title: "Backend Development",
     tools: [ "Laravel", "Rest API"],
   },
@@ -55,9 +59,9 @@ export default function AboutPage() {
           About
         </p>
         <h1 className="mt-4 max-w-4xl font-serif text-[clamp(3rem,7vw,6rem)] leading-[0.94] tracking-[-0.07em] text-(--text-main)">
-          Focused on problems
+          Turning ideas and requirements
           <br />
-          <em className="font-normal text-(--accent)"> and how technology provides the answers.</em>
+          <em className="font-normal text-(--accent)">into practical digital solutions.</em>
         </h1>
       </header>
 
@@ -76,16 +80,16 @@ export default function AboutPage() {
 
         <div className="self-center">
           <h2 className="max-w-xl font-serif text-2xl leading-tight tracking-[-0.04em] text-(--text-main) sm:text-3xl">
-            I design and develop web applications, starting from the planning stage, crafting well-designed user interfaces, and bringing them to life through implementation to create useful and impactful web applications.
+            I work across frontend and backend development, from understanding requirements to implementing and testing applications.
           </h2>
           <div className="mt-5 max-w-xl space-y-4 text-sm leading-7 text-(--text-subtle)">
             <p>
-              I’m a Full-Stack Web Developer based in {profileData.location}. I
-              design and build information systems, dashboards, and digital catalogs with
-              Laravel, PHP, MySQL, and React.
+              I’m Gia Rizky Linggardi, an Informatics Engineering graduate based in {profileData.location}.
+              I build web applications using React, PHP, Laravel, and MySQL, and mobile applications using Flutter.
             </p>
             <p>
-              I'm particuly interested to design dan build practical applications that are easy to use, maintain, and adapt to everyday needs.
+              My process includes system analysis, interface design, database structuring, REST API integration,
+              and functional testing. I enjoy improving my technical skills and building solutions that address real-world needs.
             </p>
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -132,7 +136,7 @@ export default function AboutPage() {
               Full-Stack Developer Intern
             </h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-(--text-subtle)">
-              Designed & Developed SIPKL, an internship management system, with the
+              Contributed to SIPKL, a web-based internship management system developed with the
               Informatics Applications Division.
             </p>
             <ul className="mt-4 max-w-3xl space-y-2 pl-4 text-sm leading-6 text-(--text-main) marker:text-(--accent)">

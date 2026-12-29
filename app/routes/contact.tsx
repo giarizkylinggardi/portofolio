@@ -17,8 +17,7 @@ export default function ContactPage() {
             Let&apos;s <em>talk.</em>
           </h1>
           <p className="contact-hero__intro">
-            Untuk proyek aplikasi web, peluang kerja, atau sekadar bertukar ide
-            tentang pengembangan produk digital, silakan hubungi saya.
+            Interested in web or mobile application development, exploring new opportunities, or discussing ideas about software engineering? Feel free to reach out.
           </p>
 
           <a className="contact-hero__email" href={`mailto:${profileData.email}`}>

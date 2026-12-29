@@ -4,7 +4,7 @@ import { profileData } from "../data/portofolio";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: `${profileData.name} | Full-Stack Web Developer di Garut` },
+    { title: `${profileData.name} | Software Developer` },
     { name: "description", content: profileData.subheadline },
   ];
 }
@@ -16,15 +16,15 @@ export default function Home() {
         <section className="home-landing__intro" aria-labelledby="home-title">
           <p className="home-landing__name">{profileData.name}</p>
           <h1 className="home-landing__title" id="home-title">
-            Programmer & Full-Stack
+            Software Developer
             <br />
-            <em>Developer.</em>
+            <em>Building Web &amp; Mobile Applications.</em>
           </h1>
           <p className="home-landing__description">
-            I design and build web applications, transforming real-world user needs into meaningful digital experiences.
+            I design and develop web and mobile applications, turning real-world requirements into practical digital solutions through thoughtful planning, development, and testing.
           </p>
           <p className="home-landing__note">
-            Systems. <span>Develop.</span> Deploy.
+            Analyze. <span>Build.</span> Improve.
           </p>
         </section>
 
