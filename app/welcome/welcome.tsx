@@ -1,5 +1,4 @@
-import logoDark from "./logo-dark.svg";
-import logoLight from "./logo-light.svg";
+import portfolioLogo from "./logo-webporto.png";
 
 export function Welcome() {
   return (
@@ -8,14 +7,9 @@ export function Welcome() {
         <header className="flex flex-col items-center gap-9">
           <div className="w-[500px] max-w-[100vw] p-4">
             <img
-              src={logoLight}
-              alt="React Router"
-              className="block w-full dark:hidden"
-            />
-            <img
-              src={logoDark}
-              alt="React Router"
-              className="hidden w-full dark:block"
+              src={portfolioLogo}
+              alt="Gia Rizky Linggardi Portfolio"
+              className="block h-auto w-full"
             />
           </div>
         </header>
@@ -48,8 +42,8 @@ export function Welcome() {
 
 const resources = [
   {
-    href: "https://reactrouter.com/docs",
-    text: "React Router Docs",
+    href: "./logo-webporto.png",
+    text: "Webporto logo",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
