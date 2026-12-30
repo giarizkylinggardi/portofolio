@@ -4,6 +4,7 @@ import { profileData } from "../data/portofolio";
 
 export function meta({}: Route.MetaArgs) {
   return [
+    { logo: `${profileData.logo}` },
     { title: `${profileData.name} | Software Developer` },
     { name: "description", content: profileData.subheadline },
   ];

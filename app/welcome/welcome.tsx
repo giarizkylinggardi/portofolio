@@ -1,3 +1,4 @@
+import { profileData } from "~/data/portofolio";
 import portfolioLogo from "./logo-webporto.png";
 
 export function Welcome() {
@@ -42,7 +43,7 @@ export function Welcome() {
 
 const resources = [
   {
-    href: "./logo-webporto.png",
+    href: profileData.logo,
     text: "Webporto logo",
     icon: (
       <svg

@@ -29,6 +29,7 @@ export interface ProjectItem {
 
 export const profileData = {
   name: "Gia Rizky Linggardi",
+  logo: "/project/logo-webporto.png",
   role: "Software Developer",
   headline: "Software Developer building web & mobile applications.",
   subheadline:
@@ -148,7 +149,7 @@ export const projectsData: ProjectItem[] = [
     role: "Full-Stack Developer",
     techStack: ["Laravel 12", "PHP", "MySQL", "Tailwind CSS"],
     repoUrl: "https://github.com/giarizkylinggardi/sipkl.git",
-    coverImage: "/public/project/Picture1.jpg",
+    coverImage: "/project/Picture1.jpg",
     caseStudy: {
         overview:
           "Developed during an internship program (September 9 – October 9, 2025) at the Informatics Applications Division of the Garut Regency Department of Communication and Informatics. The system follows the iterative Rational Unified Process (RUP) methodology, covering four phases: Inception, Elaboration, Construction, and Transition. It supports three primary user roles: Students, Institutional Administrators, and Department Administrators.",
@@ -169,7 +170,7 @@ export const projectsData: ProjectItem[] = [
       ],
       gallery: [
         {
-          src: "/public/project/Picture1.jpg",
+          src: "/project/Picture1.jpg",
           caption: "Discussion with the field supervisor regarding the requirements of the internship information system.",
           type : "image",
         },
