@@ -1,6 +1,8 @@
 import type { Route } from "./+types/home";
 import { Link } from "react-router";
 import { profileData } from "../data/portofolio";
+import { Reveal } from "../components/Reveal";
+import { SweepText } from "../components/SweepText";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -15,18 +17,26 @@ export default function Home() {
     <main className="home-landing">
       <div className="home-landing__inner">
         <section className="home-landing__intro" aria-labelledby="home-title">
-          <p className="home-landing__name">{profileData.name}</p>
-          <h1 className="home-landing__title" id="home-title">
-            Software Developer
-            <br />
-            <em>Building Web &amp; Mobile Applications.</em>
-          </h1>
-          <p className="home-landing__description">
-            I design and develop web and mobile applications, turning real-world requirements into practical digital solutions through thoughtful planning, development, and testing.
-          </p>
-          <p className="home-landing__note">
-            Analyze. <span>Build.</span> Improve.
-          </p>
+          <Reveal>
+            <p className="home-landing__name">{profileData.name}</p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h1 className="home-landing__title" id="home-title">
+              <SweepText>Software Developer</SweepText>
+              <br />
+              <em><SweepText delay={140}>Building Web &amp; Mobile Applications.</SweepText></em>
+            </h1>
+          </Reveal>
+          <Reveal delay={180}>
+            <p className="home-landing__description">
+              I design and develop web and mobile applications, turning real-world requirements into practical digital solutions through thoughtful planning, development, and testing.
+            </p>
+          </Reveal>
+          <Reveal delay={260}>
+            <p className="home-landing__note">
+              Analyze. <span>Build.</span> Improve.
+            </p>
+          </Reveal>
         </section>
 
         <nav className="home-landing__nav" aria-label="Navigasi utama">
